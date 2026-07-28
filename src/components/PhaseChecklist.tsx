@@ -118,7 +118,7 @@ export function PhaseChecklist({ phaseId }: { phaseId: number }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-8 py-8 space-y-8">
+    <div className="mx-auto max-w-6xl px-4 sm:px-8 py-8 space-y-8">
       <div>
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -243,15 +243,15 @@ export function PhaseChecklist({ phaseId }: { phaseId: number }) {
                           q.level === "beginner"
                             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
                             : q.level === "intermediate"
-                            ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
-                            : "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+                              ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+                              : "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
                         )}
                       >
                         {q.level === "beginner"
                           ? t(ui.phase.levelBeginner)
                           : q.level === "intermediate"
-                          ? t(ui.phase.levelIntermediate)
-                          : t(ui.phase.levelExpert)}
+                            ? t(ui.phase.levelIntermediate)
+                            : t(ui.phase.levelExpert)}
                       </span>
                     </div>
 
@@ -315,57 +315,57 @@ export function PhaseChecklist({ phaseId }: { phaseId: number }) {
       <div className={cn(
         "mt-8 p-5 rounded-md border-l-4 transition-colors duration-300",
         !allAnswered ? "bg-muted/50 border-muted-foreground/30" :
-        decision === "proceed" ? "bg-[color:var(--status-ok-bg)] border-[color:var(--status-ok)]" :
-        decision === "proceed_conditions" ? "bg-[color:var(--status-warn-bg)] border-[color:var(--status-warn)]" :
-        "bg-[color:var(--status-bad-bg)] border-[color:var(--status-bad)]"
+          decision === "proceed" ? "bg-[color:var(--status-ok-bg)] border-[color:var(--status-ok)]" :
+            decision === "proceed_conditions" ? "bg-[color:var(--status-warn-bg)] border-[color:var(--status-warn)]" :
+              "bg-[color:var(--status-bad-bg)] border-[color:var(--status-bad)]"
       )}>
         <div className="flex items-center justify-between">
           <h3 className={cn(
             "font-semibold",
             !allAnswered ? "text-muted-foreground" :
-            decision === "proceed" ? "text-[color:var(--status-ok)]" :
-            decision === "proceed_conditions" ? "text-[color:var(--status-warn)]" :
-            "text-[color:var(--status-bad)]"
+              decision === "proceed" ? "text-[color:var(--status-ok)]" :
+                decision === "proceed_conditions" ? "text-[color:var(--status-warn)]" :
+                  "text-[color:var(--status-bad)]"
           )}>
             {lang === "sr" ? "Automatska odluka (Phase-Gate)" : "Automated Phase-Gate Decision"}
           </h3>
           {allAnswered && (
-             <span className="text-[10px] font-bold uppercase tracking-wider opacity-70 bg-black/5 px-2 py-1 rounded">
-               {lang === "sr" ? "Sistemski generisano" : "System Generated"}
-             </span>
+            <span className="text-[10px] font-bold uppercase tracking-wider opacity-70 bg-black/5 px-2 py-1 rounded">
+              {lang === "sr" ? "Sistemski generisano" : "System Generated"}
+            </span>
           )}
         </div>
-        
+
         <p className={cn("mt-2 text-lg font-medium", !allAnswered ? "text-muted-foreground italic" : "text-foreground")}>
-          {!allAnswered 
+          {!allAnswered
             ? (lang === "sr" ? "Odgovorite na sva pitanja da biste generisali odluku." : "Complete all questions above to generate the decision.")
-            : (lang === "sr" 
-                ? (decision === "proceed" ? "Nastavi" : decision === "proceed_conditions" ? "Nastavi uz uslove" : "Eskaliraj za dalju proveru")
-                : (decision === "proceed" ? "Proceed" : decision === "proceed_conditions" ? "Proceed with conditions" : "Escalate for further review")
-              )
+            : (lang === "sr"
+              ? (decision === "proceed" ? "Nastavi" : decision === "proceed_conditions" ? "Nastavi uz uslove" : "Eskaliraj za dalju proveru")
+              : (decision === "proceed" ? "Proceed" : decision === "proceed_conditions" ? "Proceed with conditions" : "Escalate for further review")
+            )
           }
         </p>
-        
+
         {allAnswered && decision === "proceed_conditions" && (
           <div className="mt-4 pt-4 border-t border-[color:var(--status-warn)]/20">
             <h4 className="text-sm font-semibold text-[color:var(--status-warn)] mb-1">
               {lang === "sr" ? "Preporuka" : "Recommendation"}
             </h4>
             <p className="text-sm text-foreground/80">
-              {lang === "sr" 
+              {lang === "sr"
                 ? "Pređite na sledeću fazu, ali osigurajte da su identifikovani rizici (odgovori 'Ne' ili 'Delimično') adresirani u planu upravljanja ili eskalirani odgovornim stranama."
                 : "Move to the next phase, but ensure that the identified risks ('No' or 'Partly' answers) are addressed in the management plan or escalated to responsible parties."}
             </p>
           </div>
         )}
-        
+
         {allAnswered && decision === "escalate" && (
           <div className="mt-4 pt-4 border-t border-[color:var(--status-bad)]/20">
             <h4 className="text-sm font-semibold text-[color:var(--status-bad)] mb-1">
               {lang === "sr" ? "Preporuka" : "Recommendation"}
             </h4>
             <p className="text-sm text-foreground/80">
-              {lang === "sr" 
+              {lang === "sr"
                 ? "Privremeno zaustavite prelazak u sledeću fazu. Obavezno prikupite informacije za pitanja na koja je odgovoreno 'Nepoznato' i konsultujte stručnjake pre nego što nastavite."
                 : "Temporarily halt moving to the next phase. Gather information for questions answered 'Unknown' and consult subject matter experts before proceeding."}
             </p>

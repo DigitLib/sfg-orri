@@ -2,6 +2,7 @@ import { useState } from "react";
 import { I18nProvider } from "@/lib/i18n";
 import { Toaster } from "@/components/ui/sonner";
 import { Sidebar } from "./Sidebar";
+import { Footer } from "./Footer";
 import type { ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -43,8 +44,11 @@ export function AppLayout({ children, currentPath }: { children: ReactNode; curr
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 h-full print:h-auto overflow-y-auto print:overflow-visible bg-muted/20 md:pt-0 pt-14 w-full">
-          {children}
+        <main className="flex-1 h-full print:h-auto overflow-y-auto print:overflow-visible bg-muted/20 md:pt-0 pt-14 w-full flex flex-col justify-between">
+          <div className="flex-1">
+            {children}
+          </div>
+          <Footer />
         </main>
 
         <Toaster />
