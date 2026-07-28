@@ -120,6 +120,31 @@ export const ui = {
       "Ovaj alat služi kao interaktivni vodič za procenu rizika i usklađenosti pri radu sa digitalnim kolekcijama i osetljivim kulturnim nasleđem. Njegov cilj je da pomogne institucijama i stručnjacima u postizanju transparentnosti i odgovornosti kroz jasno strukturiran proces.",
       "This tool serves as an interactive guide for assessing risk and compliance when working with digital collections and sensitive cultural heritage. Its goal is to help institutions and professionals achieve transparency and accountability through a clearly structured process."
     ),
+    aboutProjectTitle: bi("O projektu", "About Project"),
+    aboutProjectDesc: bi(
+      "SAFEGUARD-DH: Odgovorna digitalizacija i etičko upravljanje za budućnost veštačke inteligencije u digitalnom nasleđu osnažuje ustanove kulture da postanu etički čuvari u eri brze digitalne transformacije. Dok veštačka inteligencija (AI) sve više utiče na to kako se arhivi, biblioteke, muzeji i druge kulturne zbirke digitalizuju, pristupaju i ponovo koriste od strane istraživača, praktičara i javnosti, etičke, pravne i društvene implikacije ovih tehnologija ostaju nedovoljno istražene u akademskom sektoru i sektoru nasleđa. Ovaj projekat odgovara na rastuću potrebu za odgovornim upravljanjem i poverenjem javnosti u upotrebu AI kroz implementaciju strategije Otvorenog i odgovornog istraživanja i inovacija (ORRI) u ustanovama kulture.",
+      "SAFEGUARD-DH: Responsible Digitalization and Ethical Governance for AI Futures in Digital Heritage empowers heritage institutions to become ethical stewards in an era of rapid digital transformation. While artificial intelligence (AI) increasingly influences how archives, libraries, museums and other cultural collections are digitized, accessed, and reused by researchers, practitioners, and the public, the ethical, legal, and societal implications of these technologies remain underexplored in the academic and heritage sectors. This project addresses the growing need for responsible governance and public trust in AI usage by implementing a strategy for Open and Responsible Research and Innovation (ORRI) within cultural institutions."
+    ),
+    consortiumTitle: bi("Konzorcijum", "Consortium"),
+    consortiumSubtitle: bi(
+      "Safeguard-DH vodi konzorcijum od tri organizacije iz Srbije:",
+      "Safeguard-DH is run by a consortium of three organizations from Serbia:"
+    ),
+    orgKreativaTitle: bi("KreativaLab Beograd", "KreativaLab Belgrade"),
+    orgKreativaDesc: bi(
+      "(zastupa Bogdan Trifunović, predsednik); odgovoran za dizajniranje i implementaciju institucionalne ORRI strategije, koordinaciju svih aktivnosti i obezbeđivanje metodološke doslednosti tokom projekta.",
+      "(represented by Bogdan Trifunović, president); responsible for designing and implementing the institutional ORRI strategy, coordinating all activities, and ensuring methodological rigor across the project."
+    ),
+    orgEtikaiTitle: bi("ETIK.AI Novi Sad", "ETIK.AI Novi Sad"),
+    orgEtikaiDesc: bi(
+      "(zastupa Tamara Zavišić, osnivač); doprinosi razvoju okruglih stolova o AI predviđanju, vežbama izgradnje scenarija i zakonodavno usklađenim komponentama ORRI alata (AI Act, GDPR, autorska prava).",
+      "(represented by Tamara Zavišić, founder); contributing to the development of AI foresight roundtables, scenario-building exercises, and legislation-aligned components of the ORRI tool (AI Act, GDPR, copyright)."
+    ),
+    orgBmbTitle: bi("Biblioteka „Milutin Bojić” Beograd – BMB", "Library “Milutin Bojić” Belgrade – BMB"),
+    orgBmbDesc: bi(
+      "(zastupaju Jovica Krtinić, direktor, i Andrija Sagić, viši bibliotekar), primarna korisnička institucija u kojoj će se pilotirati ORRI strategija. Ova biblioteka će voditi proces interne transformacije, uključujući ažuriranje upravljanja, obuku osoblja, integraciju radnih tokova i prakse angažovanja zajednice.",
+      "(represented by Jovica Krtinić, director, and Andrija Sagić, senior librarian), the primary beneficiary institution where the ORRI strategy will be piloted. This library will lead the internal transformation process, including governance updates, staff training, workflow integration, and community-engagement practices."
+    ),
     dataProtection: bi("Zaštita podataka", "Data Protection"),
     dataProtectionDesc: bi(
       "Osigurajte da projekti digitalizacije budu u potpunosti u skladu sa propisima o zaštiti podataka, privatnosti i intelektualnoj svojini.",

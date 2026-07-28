@@ -20,7 +20,7 @@ export function DossierView() {
     if (saved) {
       try {
         setState(JSON.parse(saved));
-      } catch (e) {}
+      } catch (e) { }
     }
     const savedLevel = localStorage.getItem("orri_user_level");
     if (savedLevel) {
@@ -33,8 +33,17 @@ export function DossierView() {
 
   const skipFlags = getSkipFlags(state.answers);
 
+  const totalAnsweredAll = phases.reduce((acc, ph) => {
+    const visibleSections = ph.sections.map((sec) => ({
+      ...sec,
+      questions: sec.questions.filter((q) => isQuestionActive(q, userLevel, skipFlags)),
+    })).filter(sec => sec.questions.length > 0);
+
+    return acc + visibleSections.reduce((n, sec) => n + sec.questions.filter((q) => state.answers[q.id] || state.notes[q.id]).length, 0);
+  }, 0);
+
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-8 py-8 space-y-8">
+    <div className="mx-auto max-w-6xl px-4 sm:px-8 py-8 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{t(ui.nav.dossier)}</h1>
@@ -43,10 +52,10 @@ export function DossierView() {
           </p>
         </div>
         <div className="flex gap-2">
-          <input 
-            type="file" 
-            id="import-json" 
-            className="hidden" 
+          <input
+            type="file"
+            id="import-json"
+            className="hidden"
             accept=".json"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -82,7 +91,7 @@ export function DossierView() {
             };
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
             const downloadAnchorNode = document.createElement('a');
-            downloadAnchorNode.setAttribute("href",     dataStr);
+            downloadAnchorNode.setAttribute("href", dataStr);
             downloadAnchorNode.setAttribute("download", "orri_dossier.json");
             document.body.appendChild(downloadAnchorNode);
             downloadAnchorNode.click();
@@ -96,7 +105,32 @@ export function DossierView() {
         </div>
       </div>
 
-      <div className="space-y-8 print:space-y-6">
+      {totalAnsweredAll === 0 ? (
+        <div className="bg-card border border-border rounded-xl p-8 sm:p-12 text-center space-y-4 my-6 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-primary/10 text-primary grid place-items-center mx-auto">
+            <ScrollText className="h-6 w-6" />
+          </div>
+          <div className="space-y-1 max-w-md mx-auto">
+            <h3 className="text-lg font-semibold text-foreground">
+              {lang === "sr" ? "Još nema odgovora u dosijeu" : "No answers in dossier yet"}
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {lang === "sr"
+                ? "Odgovorite na pitanja u fazama projekta da bi se ovde prikazao dosije, ili uvezite postojeći JSON fajl."
+                : "Answer questions across project phases to populate the dossier, or import an existing JSON file."}
+            </p>
+          </div>
+          <div className="pt-2 flex justify-center gap-3">
+            <a
+              href={`${BASE_URL}/phase-0`}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
+            >
+              {lang === "sr" ? "Započni Fazu 0 →" : "Start Phase 0 →"}
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-8 print:space-y-6">
         {phases.map((ph) => {
           const visibleSections = ph.sections.map((sec) => ({
             ...sec,
@@ -108,12 +142,12 @@ export function DossierView() {
             (n, sec) => n + sec.questions.filter((q) => state.answers[q.id]).length,
             0,
           );
-          
+
           if (ans === 0) return null; // Skip empty phases
 
           const allAnswered = total > 0 && ans === total;
           let decision: "proceed" | "proceed_conditions" | "escalate" | null = null;
-          
+
           if (allAnswered) {
             const values = visibleSections.flatMap((sec) =>
               sec.questions.map((q) => state.answers[q.id]),
@@ -122,7 +156,7 @@ export function DossierView() {
             if (values.includes("unknown")) decision = "escalate";
             else if (values.includes("no") || values.includes("partly")) decision = "proceed_conditions";
           }
-          
+
           return (
             <section key={ph.id} className="bg-card border border-border rounded-xl shadow-sm overflow-hidden print:shadow-none print:border-gray-300">
               <div className="px-5 py-4 border-b border-border bg-muted/20 flex items-center justify-between">
@@ -145,7 +179,7 @@ export function DossierView() {
                         const answer = state.answers[q.id];
                         const note = state.notes[q.id];
                         if (!answer && !note) return null;
-                        
+
                         return (
                           <div key={q.id} className="text-sm pl-4 border-l-2 border-border space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2">
@@ -155,15 +189,15 @@ export function DossierView() {
                                   q.level === "beginner"
                                     ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
                                     : q.level === "intermediate"
-                                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
-                                    : "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+                                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+                                      : "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
                                 )}
                               >
                                 {q.level === "beginner"
                                   ? t(ui.phase.levelBeginner)
                                   : q.level === "intermediate"
-                                  ? t(ui.phase.levelIntermediate)
-                                  : t(ui.phase.levelExpert)}
+                                    ? t(ui.phase.levelIntermediate)
+                                    : t(ui.phase.levelExpert)}
                               </span>
                             </div>
                             <div className="font-medium text-foreground">{t(q.text)}</div>
@@ -188,47 +222,47 @@ export function DossierView() {
                   </div>
                 ))}
               </div>
-              
+
               {allAnswered && decision && (
                 <div className={cn(
                   "px-5 py-4 border-t",
                   decision === "proceed" ? "bg-[color:var(--status-ok-bg)] border-[color:var(--status-ok)]/20" :
-                  decision === "proceed_conditions" ? "bg-[color:var(--status-warn-bg)] border-[color:var(--status-warn)]/20" :
-                  "bg-[color:var(--status-bad-bg)] border-[color:var(--status-bad)]/20"
+                    decision === "proceed_conditions" ? "bg-[color:var(--status-warn-bg)] border-[color:var(--status-warn)]/20" :
+                      "bg-[color:var(--status-bad-bg)] border-[color:var(--status-bad)]/20"
                 )}>
                   <h3 className={cn(
                     "font-semibold text-sm",
                     decision === "proceed" ? "text-[color:var(--status-ok)]" :
-                    decision === "proceed_conditions" ? "text-[color:var(--status-warn)]" :
-                    "text-[color:var(--status-bad)]"
+                      decision === "proceed_conditions" ? "text-[color:var(--status-warn)]" :
+                        "text-[color:var(--status-bad)]"
                   )}>
                     {lang === "sr" ? "Automatska odluka (Phase-Gate): " : "Automated Phase-Gate Decision: "}
-                    {lang === "sr" 
+                    {lang === "sr"
                       ? (decision === "proceed" ? "Nastavi" : decision === "proceed_conditions" ? "Nastavi uz uslove" : "Eskaliraj za dalju proveru")
                       : (decision === "proceed" ? "Proceed" : decision === "proceed_conditions" ? "Proceed with conditions" : "Escalate for further review")
                     }
                   </h3>
-                  
+
                   {decision === "proceed_conditions" && (
                     <div className="mt-2 pt-2 border-t border-[color:var(--status-warn)]/20">
                       <h4 className="text-xs font-semibold text-[color:var(--status-warn)] mb-0.5">
                         {lang === "sr" ? "Preporuka" : "Recommendation"}
                       </h4>
                       <p className="text-xs text-foreground/80">
-                        {lang === "sr" 
+                        {lang === "sr"
                           ? "Pređite na sledeću fazu, ali osigurajte da su identifikovani rizici (odgovori 'Ne' ili 'Delimično') adresirani u planu upravljanja ili eskalirani odgovornim stranama."
                           : "Move to the next phase, but ensure that the identified risks ('No' or 'Partly' answers) are addressed in the management plan or escalated to responsible parties."}
                       </p>
                     </div>
                   )}
-                  
+
                   {decision === "escalate" && (
                     <div className="mt-2 pt-2 border-t border-[color:var(--status-bad)]/20">
                       <h4 className="text-xs font-semibold text-[color:var(--status-bad)] mb-0.5">
                         {lang === "sr" ? "Preporuka" : "Recommendation"}
                       </h4>
                       <p className="text-xs text-foreground/80">
-                        {lang === "sr" 
+                        {lang === "sr"
                           ? "Privremeno zaustavite prelazak u sledeću fazu. Obavezno prikupite informacije za pitanja na koja je odgovoreno 'Nepoznato' i konsultujte stručnjake pre nego što nastavite."
                           : "Temporarily halt moving to the next phase. Gather information for questions answered 'Unknown' and consult subject matter experts before proceeding."}
                       </p>
@@ -240,6 +274,7 @@ export function DossierView() {
           );
         })}
       </div>
+      )}
     </div>
   );
 }
